@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Payment extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'booking_id',
+        'amount',
+        'method',
+        'transaction_code',
+        'status',
+        'paid_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'decimal:2',
+            'paid_at' => 'datetime',
+        ];
+    }
+
+    // Thanh toán thuộc một đơn đặt vé
+    public function booking()
+    {
+        return $this->belongsTo(Booking::class);
+    }
+}
