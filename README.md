@@ -212,12 +212,12 @@ RapChieuPhim/
 
 ## 8. Phân công công việc
 
-| Thành viên   | MSSV     | Công việc                                                                     | Tỷ trọng dự kiến |
-| ------------ | -------- | ----------------------------------------------------------------------------- | ---------------- |
-| Thành viên 1 | Cập nhật | CSDL, Migration, Seeder, xác thực, phân quyền và quản lý khách hàng           | 25%              |
-| Thành viên 2 | Cập nhật | Quản lý thể loại, phim, phòng chiếu, ghế và suất chiếu                        | 25%              |
-| Thành viên 3 | Cập nhật | Giao diện Customer, AJAX, chọn ghế, đặt vé và chống đặt trùng ghế             | 25%              |
-| Thành viên 4 | Cập nhật | Thanh toán, lịch sử vé, quản lý giao dịch, doanh thu, Dashboard và triển khai | 25%              |
+| Thành viên      | MSSV       | Công việc                                                                     |
+| --------------- | ---------- | ----------------------------------------------------------------------------- |
+| Nguyễn Tường An | 2001240005 | CSDL, Migration, Seeder, xác thực, phân quyền và quản lý khách hàng           |
+| Quách Quốc Anh  | 2001240017 | Quản lý thể loại, phim, phòng chiếu, ghế và suất chiếu                        |
+| Nguyễn Anh Bằng | 2001240022 | Giao diện Customer, AJAX, chọn ghế, đặt vé và chống đặt trùng ghế             |
+| Lê Gia Bảo      | 2001240023 | Thanh toán, lịch sử vé, quản lý giao dịch, doanh thu, Dashboard và triển khai |
 
 Cả nhóm cùng tham gia kiểm thử, viết báo cáo
 và chuẩn bị thuyết trình.
