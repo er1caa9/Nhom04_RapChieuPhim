@@ -19,8 +19,8 @@ $showtime = $showtime ?? null;
         <select name="movie_id" class="form-select" required>
             <option value="">-- Chọn phim --</option>
             @foreach ($movies as $movie)
-            <option value="{{ $movie->id }}"
-                @selected(old('movie_id', $showtime?->movie_id) == $movie->id)>
+<option value="{{ $movie->id }}"
+    data-duration="{{ $movie->duration }}"                @selected(old('movie_id', $showtime?->movie_id) == $movie->id)>
                 {{ $movie->title }}
             </option>
             @endforeach
@@ -50,13 +50,22 @@ $showtime = $showtime ?? null;
     </div>
 
     <div class="col-md-6">
-        <label class="form-label">Thời gian kết thúc <span class="text-danger">*</span></label>
-        <input type="datetime-local"
-            name="end_at"
-            class="form-control"
-            value="{{ old('end_at', $showtime?->end_at?->format('Y-m-d\TH:i')) }}"
-            required>
-    </div>
+
+    <label class="form-label">
+        Thời gian kết thúc
+    </label>
+
+    <input type="datetime-local"
+           name="end_at"
+           class="form-control bg-light"
+           id="end_at"
+           readonly>
+
+    <small class="text-secondary">
+        Tự động tính dựa trên thời lượng phim.
+    </small>
+
+</div>
 
     <div class="col-md-6">
         <label class="form-label">Giá vé (VNĐ) <span class="text-danger">*</span></label>
@@ -97,3 +106,40 @@ $showtime = $showtime ?? null;
         {{ $showtime ? 'Cập nhật suất chiếu' : 'Lưu suất chiếu' }}
     </button>
 </div>
+@push('scripts')
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const movie = document.querySelector('[name="movie_id"]');
+        const start = document.querySelector('[name="start_at"]');
+        const end = document.getElementById('end_at');
+
+        function calculateEndTime() {
+
+            const option = movie.options[movie.selectedIndex];
+            const duration = Number(option?.dataset.duration);
+
+            if (!start.value || !duration || duration <= 0) {
+                end.value = '';
+                return;
+            }
+
+            const endTime = new Date(start.value + 'Z');
+
+            endTime.setUTCMinutes(
+                endTime.getUTCMinutes() + duration
+            );
+
+            end.value = endTime.toISOString().slice(0, 16);
+        }
+
+        movie.addEventListener('change', calculateEndTime);
+        start.addEventListener('change', calculateEndTime);
+        start.addEventListener('input', calculateEndTime);
+
+        calculateEndTime();
+    });
+</script>
+
+@endpush

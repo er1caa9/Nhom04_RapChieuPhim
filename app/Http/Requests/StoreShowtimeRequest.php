@@ -36,7 +36,6 @@ class StoreShowtimeRequest extends FormRequest
         ->where('status', 'active'),
 ],
             'start_at' => ['required', 'date', 'after:now'],
-            'end_at' => ['required', 'date', 'after:start_at'],
             'base_price' => ['required', 'numeric', 'min:0', 'max:100000000'],
             'status' => ['required', 'in:scheduled,cancelled,completed'],
         ];
@@ -50,8 +49,6 @@ class StoreShowtimeRequest extends FormRequest
             'room_id.required' => 'Vui lòng chọn phòng chiếu.',
 'room_id.exists' => 'Phòng chiếu không tồn tại hoặc đang ngừng hoạt động.',            'start_at.required' => 'Vui lòng nhập thời gian bắt đầu.',
             'start_at.after' => 'Thời gian bắt đầu phải ở tương lai.',
-            'end_at.required' => 'Vui lòng nhập thời gian kết thúc.',
-            'end_at.after' => 'Thời gian kết thúc phải sau thời gian bắt đầu.',
             'base_price.required' => 'Vui lòng nhập giá vé.',
             'base_price.numeric' => 'Giá vé phải là số.',
             'base_price.min' => 'Giá vé không được âm.',

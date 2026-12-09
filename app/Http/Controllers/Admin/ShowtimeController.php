@@ -90,7 +90,11 @@ class ShowtimeController extends Controller
     public function store(StoreShowtimeRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $movie = Movie::findOrFail($data['movie_id']);
 
+$data['end_at'] = Carbon::parse($data['start_at'])
+    ->addMinutes((int) $movie->duration)
+    ->toDateTimeString();
         $room = Room::findOrFail($data['room_id']);
 
         if ($data['status'] !== 'cancelled' && $this->hasScheduleConflict(
@@ -162,7 +166,11 @@ class ShowtimeController extends Controller
         Showtime $showtime
     ): RedirectResponse {
         $data = $request->validated();
+        $movie = Movie::findOrFail($data['movie_id']);
 
+$data['end_at'] = Carbon::parse($data['start_at'])
+    ->addMinutes((int) $movie->duration)
+    ->toDateTimeString();
         if ($showtime->tickets()->exists()) {
             return back()
                 ->withInput()
